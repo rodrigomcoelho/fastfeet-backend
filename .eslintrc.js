@@ -15,7 +15,12 @@ module.exports = {
     ecmaVersion: 2018,
     sourceType: 'module',
   },
+  settings: {
+    // eslint-plugin-import does not read package "exports"
+    'import/core-modules': ['dotenv/config'],
+  },
   rules: {
+    'arrow-body-style': 'off',
     'prettier/prettier': 'error',
     'class-methods-use-this': 'off',
     'no-param-reassign': 'off',
