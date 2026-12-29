@@ -1,6 +1,6 @@
 import nodemailer from 'nodemailer';
 import { resolve } from 'path';
-import exphbs from 'express-handlebars';
+import { create } from 'express-handlebars';
 import nodemailerhbs from 'nodemailer-express-handlebars';
 import mailConfig from '../config/mail';
 
@@ -22,7 +22,7 @@ class Mail {
     this.transporter.use(
       'compile',
       nodemailerhbs({
-        viewEngine: exphbs.create({
+        viewEngine: create({
           layoutsDir: resolve(viewPath, 'layouts'),
           partialsDir: resolve(viewPath, 'partials'),
           defaultLayout: 'default',
